@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Replai — ИИ-продавец для интернет-магазинов</title>
+<meta name="description" content="Replai отвечает покупателям на вашем сайте 24/7, знает каталог и цены, подбирает товар и передаёт готовые заявки менеджеру. Подключение за 1 день, пробный период 14 дней.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<script>
+  (function () { // тема до отрисовки, чтобы не мигало: по умолчанию — тёмная
+    var pref = localStorage.getItem("replai-theme") || "dark";
+    var dark = pref === "dark" || (pref === "auto" && matchMedia("(prefers-color-scheme: dark)").matches);
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+    document.documentElement.dataset.pref = pref;
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Replai — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg><span>Replai</span>
+    </a>
+    <nav class="tabs" aria-label="Вкладки">
+      <a href="#top" data-tab="home">Главная</a>
+      <a href="#chat" data-tab="chat"><span class="long">Чат с агентом</span><span class="short">Чат с ИИ</span></a>
+    </nav>
+    <nav class="links" aria-label="Разделы">
+      <a href="#how">Как работает</a><a href="#features">Возможности</a><a href="#pricing">Тарифы</a><a href="#faq">Вопросы</a><a href="#contacts">Контакты</a>
+    </nav>
+    <span class="spacer"></span>
+    <div class="seg theme-top" role="group" aria-label="Тема оформления">
+      <button type="button" data-theme-set="dark" aria-label="Тёмная тема"><i aria-hidden="true">☾</i><span>Тёмная</span></button>
+      <button type="button" data-theme-set="light" aria-label="Светлая тема"><i aria-hidden="true">☀</i><span>Светлая</span></button>
+      <button type="button" data-theme-set="auto" aria-label="Тема как в системе"><i aria-hidden="true">A</i><span>Авто</span></button>
+    </div>
+    <a class="btn primary small login-btn" href="#login" data-login>Войти</a>
+  </div>
+</header>
+
+<section id="chat-view" class="chat-view" hidden aria-label="Чат с агентом">
+  <div class="wrap cv">
+    <div class="cv-info">
+      <div class="eyebrow">Демо · попробуйте сами</div>
+      <h2>Поговорите с <span class="mark">ИИ-продавцом</span></h2>
+      <p class="muted">Это консультант учебного магазина туристического снаряжения. Пишите как покупатель:
+        подобрать спальник или палатку, уточнить размер, доставку, оформить заказ. Так же он будет отвечать
+        покупателям вашего магазина — только по вашему каталогу.</p>
+      <div class="quota"><b id="quota-left">5</b> из <span id="quota-limit">5</span> вопросов на этой неделе</div>
+      <div class="cv-cta">
+        <p>Нужен такой же для вашего магазина?</p>
+        <a class="btn primary" href="#pricing">Попробовать за 2 000 ₽</a>
+      </div>
+    </div>
+    <div class="chat live">
+      <div class="chat-head">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
+        <div><b>Консультант магазина «<span id="demo-shop">Тропа</span>»</b><small id="live-status">● онлайн</small></div>
+        <span class="badge">демо</span>
+      </div>
+      <div class="msgs" id="live-msgs" aria-live="polite"></div>
+      <div class="chips" id="chips">
+        <button type="button">Иду в поход на Алтай в мае, что взять?</button>
+        <button type="button">Нужен спальник до 8 000 ₽</button>
+        <button type="button">Как у вас с доставкой?</button>
+      </div>
+      <form class="chat-form" id="chat-form" autocomplete="off">
+        <label class="sr" for="chat-text">Сообщение</label>
+        <input id="chat-text" maxlength="600" placeholder="Напишите как покупатель…">
+        <button type="submit" aria-label="Отправить">↑</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<div id="home-view">
+<div class="ticker" aria-hidden="true"><div>
+  <span>Отвечает покупателям 24/7</span><span>Знает ваш каталог и цены</span><span>Передаёт готовые заявки</span><span>Подключение за 1 день</span><span>Без программистов</span><span>14 дней — пробный период</span>
+  <span>Отвечает покупателям 24/7</span><span>Знает ваш каталог и цены</span><span>Передаёт готовые заявки</span><span>Подключение за 1 день</span><span>Без программистов</span><span>14 дней — пробный период</span>
+</div></div>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">ИИ-продавец для интернет-магазинов</div>
+      <h1>Ваш магазин отвечает <span class="mark">даже</span> <span class="accent">ночью</span></h1>
+      <p class="lead">Replai — онлайн-консультант на вашем сайте. Знает каталог, цены и наличие, подбирает товар,
+        оформляет заказ и передаёт менеджеру готовую заявку с телефоном. Покупателю не нужны мессенджеры и регистрация.</p>
+      <div class="actions">
+        <a class="btn primary" href="#pricing">Попробовать за 2 000 ₽</a>
+        <a class="btn" href="#chat">Поговорить с ним</a>
+      </div>
+      <p class="note">14 дней тарифа Pro · без автосписаний · подключаем под ключ</p>
+    </div>
+
+    <div class="stage" id="demo">
+      <svg class="sticker float hide-sm" style="top:-44px; left:-58px; width:90px" viewBox="0 0 100 100" aria-hidden="true">
+        <path d="M50 6 C55 34 66 45 94 50 C66 55 55 66 50 94 C45 66 34 55 6 50 C34 45 45 34 50 6Z" fill="var(--pop3)" stroke="var(--sticker)" stroke-width="4" stroke-linejoin="round"/>
+      </svg>
+      <svg class="sticker float d2" style="bottom:40px; left:-46px; width:110px" viewBox="0 0 120 120" aria-hidden="true">
+        <path d="M24 44 L96 40 L102 108 L18 110 Z" fill="var(--pop1)" stroke="var(--sticker)" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M42 46 C40 22 78 20 78 44" fill="none" stroke="var(--sticker)" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="47" cy="70" r="4" fill="var(--sticker)"/><circle cx="73" cy="69" r="4" fill="var(--sticker)"/>
+        <path d="M46 84 C54 93 67 93 75 83" fill="none" stroke="var(--sticker)" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <svg class="sticker float d3 hide-sm" style="top:150px; right:-48px; width:100px" viewBox="0 0 110 110" aria-hidden="true">
+        <path d="M70 10 A45 45 0 1 0 100 74 A36 36 0 1 1 70 10Z" fill="var(--pop2)" stroke="var(--sticker)" stroke-width="4" stroke-linejoin="round"/>
+        <text x="38" y="66" font-family="Unbounded, sans-serif" font-weight="800" font-size="18" fill="var(--sticker)">24/7</text>
+      </svg>
+      <div class="sticker float" style="bottom:-18px; right:-10px; background:var(--accent); color:var(--on-accent); border:3px solid var(--sticker); border-radius:999px; padding:10px 18px; font:800 15px/1 Unbounded, sans-serif; transform:rotate(-6deg)">+1 заявка</div>
+
+      <div class="chat" role="img" aria-label="Пример диалога покупателя с Replai: подбор спальника и оформление заявки">
+        <div class="chat-head">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
+          <div><b>Онлайн-консультант</b><small>● отвечает сразу</small></div>
+          <span class="badge">бета</span>
+        </div>
+        <div class="msgs" id="msgs">
+          <div class="msg me">Идём на Алтай в мае. Какой спальник взять до 8 000?</div>
+          <div class="msg bot">В мае в горах ночью бывает до −5 °C — возьмите с запасом. Есть два варианта:</div>
+          <div class="msg bot card"><i>🛌</i><div><b>Спальник «Алтай −10»</b><span>6 900 ₽ · комфорт −2 °C · в наличии</span></div></div>
+          <div class="msg bot card"><i>⛺</i><div><b>Спальник «Байкал −5»</b><span>4 700 ₽ · 1,6 кг · в наличии</span></div></div>
+          <div class="msg me">Беру первый. Анна, +7 905 000-00-00</div>
+          <div class="msg bot">Отлично! Заказ на 6 900 ₽ оформлен — менеджер перезвонит в течение часа.</div>
+          <div class="msg lead-ok">Заявка ушла менеджеру в Telegram ✓</div>
+          <div class="typing" id="typing"><i></i><i></i><i></i></div>
+        </div>
+        <div class="chat-input"><div>Напишите сообщение…</div><span>↑</span></div>
+      </div>
+      <p class="note" style="text-align:center">Пример диалога для магазина туристического снаряжения</p>
+    </div>
+  </div>
+</section>
+
+<div class="wrap stats">
+  <div class="stat"><div class="display">24/7</div><p>отвечает без выходных и обеда</p></div>
+  <div class="stat"><div class="display accent">1 день</div><p>от каталога до работающего консультанта</p></div>
+  <div class="stat"><div class="display">14 дней</div><p>пробный период тарифа Pro</p></div>
+  <div class="stat"><div class="display"><span class="outline">0</span></div><p>программистов нужно с вашей стороны</p></div>
+</div>
+
+<section id="how">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="eyebrow">Как подключить</div><h2>Четыре шага —<br>и он уже продаёт</h2></div>
+      <p>Всё настраиваем мы. От вас — только каталог и пара текстов о доставке и возврате.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="num">01</div><h3>Оформляете тариф</h3><p>Пробный период или сразу Pro. Оплата картой или через СБП, чек приходит автоматически.</p></div>
+      <div class="step"><div class="num">02</div><h3>Присылаете каталог</h3><p>Excel, выгрузка из 1С или Битрикса и тексты про доставку, оплату и возврат — как есть.</p></div>
+      <div class="step"><div class="num">03</div><h3>Мы настраиваем</h3><p>За день обучаем консультанта на вашем ассортименте. Вы сами проверяете, как он отвечает.</p></div>
+      <div class="step"><div class="num">04</div><h3>Кнопка на сайте</h3><p>Ставим «Онлайн-консультант» на ваш сайт — сами или ваш программист за 5 минут. Нет сайта — дадим ссылку.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="features" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="eyebrow">Возможности</div><h2>Продавец, который<br>знает весь склад</h2></div>
+      <p>Отвечает только по вашим данным — не выдумывает цены и товары. Чего не знает — передаёт менеджеру.</p>
+    </div>
+    <div class="features">
+      <div class="feat"><div class="ico" style="background:var(--pop3)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></div>
+        <h3>Подбирает товар</h3><p>Понимает «спальник в горы до 8 000» и находит подходящее в вашем каталоге — с ценой и наличием.</p></div>
+      <div class="feat"><div class="ico" style="background:var(--pop2)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="M17 15l2 2 3-4"/></svg></div>
+        <h3>Оформляет заказ</h3><p>Уточняет размер и доставку, считает сумму и спрашивает согласие на обработку данных.</p></div>
+      <div class="feat"><div class="ico" style="background:var(--pop1)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4L3 11l7 2 2 7z"/><path d="M10 13l5-5"/></svg></div>
+        <h3>Передаёт заявку</h3><p>Менеджер получает карточку: товары, сумма, телефон — и отвечает покупателю прямо из Telegram.</p></div>
+      <div class="feat big"><div><h3>Напоминает тем, кто пропал</h3><p style="margin-top:12px">Покупатель задумался и замолчал? Replai аккуратно напомнит о себе — и вернёт заказ, который иначе ушёл бы к конкурентам.</p></div>
+        <svg width="120" height="120" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 14 C86 14 104 32 104 56 C104 80 86 98 60 98 L36 98 L20 110 L24 92 C18 84 16 70 16 56 C16 32 34 14 60 14Z" fill="var(--accent)" stroke="var(--bg)" stroke-width="4" stroke-linejoin="round"/><path d="M60 36 V58 L74 66" fill="none" stroke="var(--on-accent)" stroke-width="6" stroke-linecap="round"/></svg></div>
+      <div class="feat"><div class="ico" style="background:var(--accent)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+        <h3>Отчёты и ИИ-сотрудник</h3><p>Что ищут покупатели, чего нет в наличии, сколько заявок и на какую сумму. А ИИ-сотрудник отвечает вашей команде и каждое утро присылает сводку.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="eyebrow">Тарифы</div><h2>Начните с пробного —<br>решите потом</h2></div>
+      <p>Никаких автосписаний. На год — два месяца в подарок. 2 000 ₽ за пробный засчитываем при переходе на месяц Pro.</p>
+    </div>
+    <div class="seg period" role="group" aria-label="Период оплаты">
+      <button type="button" data-period="month" aria-pressed="true">Месяц</button>
+      <button type="button" data-period="year" aria-pressed="false">Год −2 месяца</button>
+    </div>
+    <div class="plans">
+      <div class="plan">
+        <h3>Пробный период</h3>
+        <div class="price">2 000 ₽</div><div class="per">за 14 дней тарифа Pro</div>
+        <ul><li>Всё, что есть в Pro, на вашем магазине</li><li>Настройка под ключ за 1 день</li><li>Без автосписаний и обязательств</li><li>2 000 ₽ засчитываем при переходе на месяц</li></ul>
+        <button class="btn" type="button" data-buy="trial">Попробовать</button>
+      </div>
+      <div class="plan hit">
+        <span class="tag">Чаще всего берут</span>
+        <h3>Pro</h3>
+        <div class="price" data-price-month="9 900 ₽" data-price-year="99 000 ₽">9 900 ₽</div>
+        <div class="per" data-per-month="в месяц" data-per-year="в год · 8 250 ₽ в месяц">в месяц</div>
+        <ul><li>Консультант 24/7 на сайте и в вашем Telegram-боте</li><li>Каталог, цены, наличие, доставка и возврат</li><li>Подбор товара, оформление заказа, расчёт суммы</li><li>Заявки вам в Telegram или MAX</li><li>Напоминание пропавшему покупателю через 24 ч</li><li>ИИ-сотрудник для команды: ответы, утренняя сводка, отчёт за неделю</li><li>До 10 документов в базе знаний</li></ul>
+        <button class="btn primary" type="button" data-buy="pro">Подключить Pro</button>
+      </div>
+      <div class="plan">
+        <h3>Ultra</h3>
+        <div class="price" data-price-month="19 900 ₽" data-price-year="199 000 ₽">19 900 ₽</div>
+        <div class="per" data-per-month="в месяц" data-per-year="в год · 16 583 ₽ в месяц">в месяц</div>
+        <ul><li>Всё из Pro</li><li>Своё имя, приветствие и цвет агента, без логотипа Replai</li><li>Приглашение в чат через 20 секунд</li><li>Сам предлагает акции и сопутствующие товары</li><li>Каталог обновляется по ссылке каждый день</li><li>Вы отвечаете покупателю сами — агент замолкает</li><li>До 4 менеджеров, заявки в Битрикс24 и Excel</li><li>Все диалоги в кабинете и отчёт ИИ каждую неделю</li><li>Документы без ограничений</li><li><span>Три напоминания: через 1, 3 и 7 дней <span class="soon">скоро</span></span></li></ul>
+        <button class="btn" type="button" data-buy="ultra">Подключить Ultra</button>
+      </div>
+    </div>
+    <div class="pay-note"><b>Оплата:</b> банковской картой или через СБП · онлайн-чек приходит на почту автоматически ·
+      <a href="offer.html#refund">условия возврата</a></div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><div><div class="eyebrow">Вопросы</div><h2>Частые вопросы</h2></div></div>
+    <div class="faq">
+      <details><summary>Нужен ли программист?</summary><p>Нет. Всё настраиваем мы. На сайт добавляется одна строчка кода — её вставим сами или по нашей памятке ваш программист за 5 минут. Нет сайта — дадим ссылку на чат для ВКонтакте, Авито и визиток.</p></details>
+      <details><summary>Что, если консультант не знает ответа?</summary><p>Он не выдумывает: отвечает только по вашему каталогу и документам. Если информации нет — честно говорит, что уточнит менеджер, и передаёт вопрос.</p></details>
+      <details><summary>Покупателям нужно что-то устанавливать?</summary><p>Нет. Чат открывается прямо на вашем сайте в браузере — без приложений, VPN и регистрации.</p></details>
+      <details><summary>Что будет после пробного периода?</summary><p>Ничего не спишется автоматически. Решаете сами: если берёте месяц Pro — 2 000 ₽ за пробный засчитываем в оплату.</p></details>
+      <details><summary>Как оплатить и получить чек?</summary><p>Оформите тариф на сайте или в нашем боте — придёт ссылка на оплату картой или через СБП. Онлайн-чек приходит автоматически.</p></details>
+      <details><summary>Можно отказаться?</summary><p>Да, в любой момент. Тариф работает до конца оплаченного срока, дальше просто не продлеваете. Условия возврата — в <a href="offer.html#refund">оферте</a>.</p></details>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="cta">
+      <h2>Пусть ваш магазин продаёт, пока вы спите</h2>
+      <p>14 дней тарифа Pro за 2 000 ₽. Настроим за день — вы только пришлёте каталог.</p>
+      <div class="actions" style="display:flex; gap:12px; flex-wrap:wrap">
+        <button class="btn ink" type="button" data-buy="trial">Попробовать за 2 000 ₽</button>
+        <a class="btn" href="#contacts">Задать вопрос</a>
+      </div>
+      <svg class="sticker hide-sm" style="right:50px; top:40px; width:150px; filter:none" viewBox="0 0 100 100" aria-hidden="true">
+        <path d="M50 6 C55 34 66 45 94 50 C66 55 55 66 50 94 C45 66 34 55 6 50 C34 45 45 34 50 6Z" fill="var(--pop3)" stroke="var(--on-accent)" stroke-width="4" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+</section>
+</main>
+</div>
+
+<footer id="contacts">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="#top"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>Replai</a>
+        <p class="muted" style="margin-top:14px; max-width:320px">ИИ-продавец для интернет-магазинов. Отвечает покупателям 24/7 и передаёт готовые заявки.</p>
+        <div class="seg foot-theme" role="group" aria-label="Тема оформления">
+          <button type="button" data-theme-set="dark">Тёмная</button>
+          <button type="button" data-theme-set="light">Светлая</button>
+          <button type="button" data-theme-set="auto">Авто</button>
+        </div>
+      </div>
+      <div><h4>Связаться</h4><ul>
+        <li><a data-contact="tg" href="https://t.me/SaixtStudio" target="_blank" rel="noopener">Telegram</a></li>
+        <li><a data-contact="max" href="#" target="_blank" rel="noopener">MAX</a></li>
+      </ul></div>
+      <div><h4>Документы</h4><ul>
+        <li><a href="offer.html">Публичная оферта</a></li>
+        <li><a href="offer.html#refund">Оплата и возврат</a></li>
+        <li><a href="privacy.html">Политика конфиденциальности</a></li>
+      </ul></div>
+      <div><h4>Исполнитель</h4><ul class="muted">
+        <li>Лучанинов Вадим Вадимович</li>
+        <li>Плательщик налога на профессиональный доход (самозанятый)</li>
+        <li>ИНН 223504883800</li>
+      </ul></div>
+    </div>
+    <p class="legal">© 2026 Replai. Услуги оказывает самозанятый исполнитель, указанный выше. Не является публичной офертой, кроме документа «Публичная оферта».</p>
+  </div>
+</footer>
+
+<dialog id="buy" aria-labelledby="buy-title">
+  <form method="dialog" class="dlg">
+    <button class="x" value="close" aria-label="Закрыть">×</button>
+    <h3 id="buy-title">Оформление</h3>
+    <div class="sum" id="buy-sum"></div>
+    <small id="buy-per"></small>
+    <div class="btns">
+      <a class="btn primary" id="buy-tg" target="_blank" rel="noopener">Оформить в Telegram</a>
+      <a class="btn" id="buy-max" target="_blank" rel="noopener">Оформить в MAX</a>
+    </div>
+    <small>Бот уточнит название компании и контакт и пришлёт ссылку на оплату картой или через СБП. Чек приходит автоматически.
+      Оформляя заказ, вы принимаете условия <a href="offer.html">оферты</a>.</small>
+  </form>
+</dialog>
+
+<dialog id="login" aria-labelledby="login-title">
+  <form method="dialog" class="dlg">
+    <button class="x" value="close" aria-label="Закрыть">×</button>
+    <h3 id="login-title">Вход в личный кабинет</h3>
+    <small>Где вам удобнее? Кабинет откроется в боте Replai: тариф, заявки, баланс и ваш агент.</small>
+    <div class="btns">
+      <a class="btn primary" id="login-tg" target="_blank" rel="noopener">Войти через Telegram</a>
+      <a class="btn" id="login-max" target="_blank" rel="noopener">Войти через MAX</a>
+    </div>
+    <small>Telegram и MAX можно связать в один аккаунт — тариф и заявки будут общими.</small>
+  </form>
+</dialog>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 64 64">
+    <path d="M9 7h13v39l-13 11z" fill="#5aa9ff"/>
+    <path d="M22 7h14a14.5 14.5 0 0 1 0 29H24v-9l14-5.5L22 14z" fill="#3d6bff"/>
+    <path d="M22 7v7l-7-7z" fill="#1b2a8f" opacity=".45"/>
+    <path d="M24 36h13l18 21H42z" fill="#7b5cff"/>
+    <path d="M24 36h13l-6 7z" fill="#1b2a8f" opacity=".5"/>
+  </symbol>
+</svg>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>

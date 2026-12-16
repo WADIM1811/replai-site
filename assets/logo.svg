@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Replai: буква R из сложенной ленты, внутри — стрелка «ответить». Плоские цвета, без свечения и хрома -->
+  <path d="M9 7h13v39l-13 11z" fill="#5aa9ff"/>
+  <path d="M22 7h14a14.5 14.5 0 0 1 0 29H24v-9l14-5.5L22 14z" fill="#3d6bff"/>
+  <path d="M22 7v7l-7-7z" fill="#1b2a8f" opacity=".45"/>
+  <path d="M24 36h13l18 21H42z" fill="#7b5cff"/>
+  <path d="M24 36h13l-6 7z" fill="#1b2a8f" opacity=".5"/>
+</svg>

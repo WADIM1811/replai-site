@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Replai — личный кабинет</title>
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<script>
+  (function () {
+    var pref = localStorage.getItem("replai-theme") || "dark";
+    var dark = pref === "dark" || (pref === "auto" && matchMedia("(prefers-color-scheme: dark)").matches);
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+    document.documentElement.dataset.pref = pref;
+    // мост мессенджера: Telegram передаёт tgWebAppData, MAX — WebAppData
+    var h = location.hash + location.search;
+    var src = /tgWebApp/.test(h) ? "https://telegram.org/js/telegram-web-app.js"
+            : /WebAppData/.test(h) ? "https://st.max.ru/js/max-web-app.js" : "";
+    window.__bridge = src ? (/telegram/.test(src) ? "tg" : "max") : "";
+    if (src) document.write('<script src="' + src + '"><\/script>');
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/cabinet.css?v=inst1">
+</head>
+<body class="cab">
+
+<header class="cab-top">
+  <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
+  <b>Replai</b>
+  <span class="cab-badge" id="demo-badge" hidden>пример</span>
+</header>
+
+<main class="cab-main" id="main">
+  <div class="cab-loading" id="loading"><i></i><i></i><i></i></div>
+  <div class="cab-error" id="error" hidden></div>
+
+  <!-- ГЛАВНАЯ -->
+  <section class="page" data-page="home" hidden>
+    <h1 class="hello">Здравствуйте<span id="hello-name"></span></h1>
+
+    <div class="plan-card" id="plan-card"></div>
+    <div id="agents"></div>
+
+    <div class="row2">
+      <div class="tile balance" data-live>
+        <span class="lbl">Баланс</span>
+        <b id="balance">0 ₽</b>
+        <button class="link-btn" type="button" data-bot="topup">➕ Пополнить</button>
+      </div>
+      <button class="tile act" type="button" data-go="plans">
+        <span class="ico" style="background:var(--pop3)"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></span>
+        <b>Продлить или сменить тариф</b>
+      </button>
+    </div>
+    <div class="row2">
+      <button class="tile act" type="button" data-bot="contact">
+        <span class="ico" style="background:var(--pop2)"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg></span>
+        <b>Написать в поддержку</b>
+      </button>
+      <button class="tile act" type="button" data-go="connect">
+        <span class="ico" style="background:var(--pop1)"><svg viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6 8h12v4a6 6 0 0 1-12 0zM12 18v3"/></svg></span>
+        <b>Как подключить агента</b>
+      </button>
+    </div>
+
+    <h2 class="sec" data-live>Мои заявки</h2>
+    <div class="list" id="orders" data-live></div>
+  </section>
+
+  <!-- ТАРИФЫ -->
+  <section class="page" data-page="plans" hidden>
+    <h1>Тарифы</h1>
+    <p class="muted lead2">Без автосписаний. Оплата картой, через СБП или с баланса.</p>
+    <div class="seg period" role="group" aria-label="Период оплаты">
+      <button type="button" data-period="month" aria-pressed="true">Месяц</button>
+      <button type="button" data-period="year" aria-pressed="false">Год −2 месяца</button>
+    </div>
+    <div class="cplans" id="plans"></div>
+  </section>
+
+  <!-- КАК ПОДКЛЮЧИТЬ -->
+  <section class="page" data-page="connect" hidden>
+    <h1>Как подключить</h1>
+    <div class="card">
+      <div class="card-h"><span class="ico" style="background:var(--accent)"><svg viewBox="0 0 24 24" style="stroke:#fff"><path d="M4 6h16v10H4zM9 20h6"/></svg></span>
+        <div><b>Консультант на сайте</b><small>Отвечает покупателям 24/7</small></div></div>
+      <ol class="steps2">
+        <li><b>Оформите тариф</b><span>Пробный период или сразу Pro — во вкладке «Тарифы».</span></li>
+        <li><b>Майк соберёт агента</b><span>Наш ИИ-помощник в боте спросит каталог (можно пропустить), условия доставки и пару слов о магазине — 5 минут.</span></li>
+        <li><b>Проверите сами</b><span>Агент сразу готов к проверке — пишете ему как покупатель. Менеджер одобряет запуск.</span></li>
+        <li><b>Кнопка на сайте</b><span>Майк даст инструкцию в 3 шага под ваш сайт — Тильда, InSales, Битрикс, WordPress, Wix — и сам проверит, что всё стоит. Нет сайта — будет ссылка на чат.</span></li>
+      </ol>
+      <div class="row2b"><button class="btn primary" type="button" data-bot="build">Майк, собери агента</button>
+      <button class="btn" type="button" data-bot="install">🛠 Поставить на сайт</button></div>
+    </div>
+    <div class="card">
+      <div class="card-h"><span class="ico" style="background:var(--pop2)"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span>
+        <div><b>ИИ-сотрудник</b><small>Бот для вашей команды · входит в Pro и Ultra</small></div></div>
+      <ul class="bul">
+        <li>Отвечает сотрудникам о товарах, ценах, остатках и правилах</li>
+        <li>Каждое утро — коротко, что происходит: диалоги, заявки, чего не хватает</li>
+        <li>Отчёт с аналитикой файлом раз в неделю и раз в месяц</li>
+        <li>Сотрудники подключаются по ссылке-приглашению</li>
+      </ul>
+      <button class="btn primary" type="button" data-bot="staffgo">Подключить ИИ-сотрудника</button>
+    </div>
+    <h2 class="sec">Вопросы</h2>
+    <div class="faq">
+      <details><summary>Нужен ли программист?</summary><p>Нет. Агента собирает Майк. Чтобы поставить кнопку чата, Майк даст инструкцию в 3 шага под ваш сайт и сам проверит, что всё работает. Ещё проще — без кода: поставьте личную ссылку на чат на свою кнопку «Написать нам». Пароль от сайта мы никогда не просим.</p></details>
+      <details><summary>Что, если агент не знает ответа?</summary><p>Он не выдумывает: отвечает только по вашему каталогу и документам. Если информации нет — говорит, что уточнит менеджер, и передаёт вопрос.</p></details>
+      <details><summary>Что после пробного периода?</summary><p>Ничего не спишется автоматически. Берёте месяц Pro — 2 000 ₽ за пробный засчитываем.</p></details>
+      <details><summary>Как пополнить баланс?</summary><p>Кнопка «Пополнить баланс» в профиле или «💰 Баланс» в боте — картой или через СБП. Деньги зачисляются сразу после оплаты, чек приходит автоматически.</p></details>
+    </div>
+  </section>
+
+  <!-- ПРОФИЛЬ -->
+  <section class="page" data-page="profile" hidden>
+    <div class="me">
+      <div class="ava" id="ava">?</div>
+      <div><h1 id="me-name">—</h1><small class="muted" id="me-since"></small></div>
+    </div>
+    <div class="card rows">
+      <div class="r"><span>Ваш ID</span><b id="me-id">—</b><button class="copy" type="button" id="copy-id">Копировать</button></div>
+      <p class="muted small">Пригодится, если напишете в поддержку.</p>
+      <div class="r"><span>Вход через</span><b id="me-platform">—</b></div>
+      <div class="r" data-live><span>Баланс</span><b id="me-balance">0 ₽</b></div>
+    </div>
+    <h2 class="sec" data-live>Один аккаунт</h2>
+    <div class="card links" id="links" data-live></div>
+    <p class="muted small" id="links-note" data-live>Привяжите Telegram, MAX и Gmail — тариф, баланс, заявки и агент будут общими, где бы вы ни вошли.</p>
+    <div id="g-link" hidden></div>
+    <h2 class="sec">Оформление</h2>
+    <div class="seg theme" role="group" aria-label="Тема оформления">
+      <button type="button" data-theme-set="dark">Тёмная</button>
+      <button type="button" data-theme-set="light">Светлая</button>
+      <button type="button" data-theme-set="auto">Авто</button>
+    </div>
+    <h2 class="sec" data-live>История баланса</h2>
+    <div class="list" id="ledger" data-live></div>
+    <h2 class="sec">Поддержка и документы</h2>
+    <div class="card links2">
+      <button type="button" data-bot="topup">Пополнить баланс</button>
+      <button type="button" data-bot="contact">Написать в поддержку</button>
+      <button type="button" data-ext="offer.html">Публичная оферта</button>
+      <button type="button" data-ext="privacy.html">Политика конфиденциальности</button>
+      <button type="button" data-ext="index.html">Сайт Replai</button>
+    </div>
+    <button class="btn logout" type="button" id="logout" hidden>Выйти из аккаунта</button>
+  </section>
+
+  <!-- ДИАЛОГИ (Ultra) -->
+  <section class="page" data-page="dialogs" hidden>
+    <button class="back" type="button" id="dlg-back">← Назад</button>
+    <h1 id="dlg-title">Диалоги</h1>
+    <div id="dlg-list-box">
+      <input class="search" id="dlg-q" type="search" placeholder="Поиск по сообщениям" aria-label="Поиск по диалогам">
+      <div class="list" id="dlg-list"></div>
+    </div>
+    <div id="dlg-view" hidden>
+      <div class="chat" id="dlg-msgs"></div>
+      <p class="muted small" id="dlg-note"></p>
+      <form class="reply" id="dlg-form">
+        <input id="dlg-text" maxlength="2000" placeholder="Ответить покупателю…" autocomplete="off" aria-label="Ответ покупателю">
+        <button class="btn primary" type="submit">Отправить</button>
+      </form>
+      <button class="btn" type="button" id="dlg-release" hidden>🤖 Вернуть агента</button>
+    </div>
+  </section>
+</main>
+
+<nav class="tabbar" aria-label="Разделы кабинета">
+  <button type="button" data-tab="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg><span>Главная</span></button>
+  <button type="button" data-tab="plans"><svg viewBox="0 0 24 24"><path d="M4 7h16v12H4zM8 7V5h8v2M4 12h16"/></svg><span>Тарифы</span></button>
+  <button type="button" data-tab="connect"><svg viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6 8h12v4a6 6 0 0 1-12 0zM12 18v3"/></svg><span>Подключение</span></button>
+  <button type="button" data-tab="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span>Профиль</span></button>
+</nav>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 64 64">
+    <path d="M9 7h13v39l-13 11z" fill="#5aa9ff"/>
+    <path d="M22 7h14a14.5 14.5 0 0 1 0 29H24v-9l14-5.5L22 14z" fill="#3d6bff"/>
+    <path d="M22 7v7l-7-7z" fill="#1b2a8f" opacity=".45"/>
+    <path d="M24 36h13l18 21H42z" fill="#7b5cff"/>
+    <path d="M24 36h13l-6 7z" fill="#1b2a8f" opacity=".5"/>
+  </symbol>
+</svg>
+<script>window.REPLAI_STATIC = true;</script>
+<script src="assets/cabinet.js?v=inst1"></script>
+</body>
+</html>
